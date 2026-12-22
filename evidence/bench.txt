@@ -1,0 +1,38 @@
+Deterministic synthetic benchmark (bench/bench.py, fixed seed 23253)
+Linux/WSL2, Python 3.12; timings are wall clock seconds (public scale).
+
+== baseline · scale=1 ==
+  fanout=0.0426  timers=0.1007  channels=0.0126  scopes=0.0091  cancel=0.0210
+  total=0.1860
+  fanout: correct=True events=2414 digest=df95079db68344e5
+  timers: correct=True events=4014 digest=0415863428695274
+  channels: correct=True events=3523 digest=13fe62147a3b5ac3
+  scopes: correct=True events=2268 digest=d2a765d6dbc1beb5
+  cancel: correct=True events=2404 digest=0f6820209157bfe2
+
+== baseline · scale=3 ==
+  fanout=0.3620  timers=0.8795  channels=0.0755  scopes=0.0486  cancel=0.1646
+  total=1.5302
+  fanout: correct=True events=7214 digest=f46306b841307dfc
+  timers: correct=True events=12014 digest=540c453eccf23f99
+  channels: correct=True events=10563 digest=2dcc5926bcb83e02
+  scopes: correct=True events=6668 digest=0e0fce05a6f44464
+  cancel: correct=True events=7204 digest=edf4f39bd7511bde
+
+== reference · scale=1 ==
+  fanout=0.0078  timers=0.0089  channels=0.0063  scopes=0.0063  cancel=0.0059
+  total=0.0352
+  fanout: correct=True events=2414 digest=df95079db68344e5
+  timers: correct=True events=4014 digest=0415863428695274
+  channels: correct=True events=3523 digest=13fe62147a3b5ac3
+  scopes: correct=True events=2268 digest=d2a765d6dbc1beb5
+  cancel: correct=True events=2404 digest=0f6820209157bfe2
+
+== reference · scale=3 ==
+  fanout=0.0218  timers=0.0293  channels=0.0194  scopes=0.0211  cancel=0.0238
+  total=0.1154
+  fanout: correct=True events=7214 digest=f46306b841307dfc
+  timers: correct=True events=12014 digest=540c453eccf23f99
+  channels: correct=True events=10563 digest=2dcc5926bcb83e02
+  scopes: correct=True events=6668 digest=0e0fce05a6f44464
+  cancel: correct=True events=7204 digest=edf4f39bd7511bde

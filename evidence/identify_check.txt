@@ -1,0 +1,20 @@
+﻿$ python identify.py --check --deliveries ..
+sibling deliveries compared: 56
+sibling files hashed: 7056
+identical-content matches: 15 (substantive: 0)
+  [boilerplate] clawhunt-22800/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-23100/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-23220/.gitattributes == .gitattributes
+  [boilerplate] clawhunt-23220/.gitignore == .gitignore
+  [boilerplate] clawhunt-23220/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-23240/.gitattributes == .gitattributes
+  [boilerplate] clawhunt-23240/.gitignore == .gitignore
+  [boilerplate] clawhunt-23240/harbor/environment/workspace/.gitignore == .gitignore
+  [boilerplate] clawhunt-23240/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-23256/.gitattributes == .gitattributes
+  [boilerplate] clawhunt-23256/.gitignore == .gitignore
+  [boilerplate] clawhunt-23256/pytest.ini == pytest.ini
+  [boilerplate] clawhunt-23266/.gitattributes == .gitattributes
+  [boilerplate] clawhunt-23266/.gitignore == .gitignore
+  [boilerplate] clawhunt-23266/pytest.ini == pytest.ini
+RESULT: no substantive overlap with sibling deliveries (task content is original)

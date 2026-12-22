@@ -1,0 +1,19 @@
+$ python -m pytest -q tests/test_public.py   # unmodified starter
+........................                                                 [100%]
+24 passed in 0.08s
+
+$ python -m pytest -q tests/test_public.py   # reference solution
+........................                                                 [100%]
+24 passed in 0.07s
+
+$ python -m pytest -q tests/test_optimized.py   # reference regression suite
+...............                                                          [100%]
+15 passed in 0.05s
+
+$ python -m ruff check loom tests   # reference solution
+All checks passed!
+
+pytest public (baseline): 24 passed in 0.08s
+pytest public (reference): 24 passed in 0.07s
+pytest optimized (reference): 15 passed in 0.05s
+ruff (reference): clean

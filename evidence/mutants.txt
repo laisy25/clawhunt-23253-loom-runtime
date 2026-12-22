@@ -1,0 +1,4 @@
+fault_cancel_self: CAUGHT — 1 failed, 14 passed in 0.07s
+fault_join_order: CAUGHT — 1 failed, 14 passed in 0.07s
+fault_owner_exit: CAUGHT — 1 failed, 14 passed in 0.07s
+FAULTS: OK (all injected faults are caught by tests/test_optimized.py)

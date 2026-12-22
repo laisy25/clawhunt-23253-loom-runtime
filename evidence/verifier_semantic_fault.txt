@@ -1,0 +1,5 @@
+rubric=80.00/100 resolved=False reward=0 | correctness=True performance=True concurrency=False scope=True test_quality=False
+failed checks: 1 (first: owner_exit_cancels_children — AssertionError: {'ok': True, 'value': (0, 1000)})
+speedups={'fanout': 21.56, 'timers': 36.06, 'channels': 11.8, 'scopes': 5.85, 'cancel': 14.94, 'total': 14.42} solver_total=0.24654s baseline_total=3.55495s
+scaling=3.057x (baseline 8.585x)
+quality=10.0/10 conventions=5.0/5 test_quality=0.0/10 faults_caught=0/0

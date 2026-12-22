@@ -1,0 +1,54 @@
+{
+ "task": "clawhunt-23253-loom-concurrent-runtime-optimization",
+ "protected": {
+  "README.md": "f6008356cf9178c13d2b814b6dd4dd6f6ceb744723b36e3e7bdc2f495282617c",
+  "docs/SPEC.md": "e2c1d711aed646022d098708dd0be6ec2993d3ae2dd54c883b033f997cc5887a",
+  "pyproject.toml": "d56e6b3f6bd670dca5436b43059fc9cf5a5e4d0337ba0829bcc769fa7e2cab8b",
+  "bench/__init__.py": "36598c2958d4e3daffa388f249bdf5ba76802226b7eda99219489301715ad8f1",
+  "bench/workload.py": "d4e1cf59e9c08c62101a895f2a7eb4c38563f866126c68d3e2775791a8b85310",
+  "bench/bench.py": "027676f39b36674ca77298caaf7722b3a34de5308e65d8aa90b43a85843c1615",
+  "tests/test_public.py": "7c798a2d4ac054238dfa52b1597ad3001f131b3ecc995c410a1e4d746ccee914"
+ },
+ "allowed": [
+  "loom/**",
+  "tests/test_optimized.py"
+ ],
+ "allowed_imports": [
+  "__future__",
+  "abc",
+  "bisect",
+  "collections",
+  "contextlib",
+  "contextvars",
+  "copy",
+  "dataclasses",
+  "enum",
+  "functools",
+  "hashlib",
+  "heapq",
+  "inspect",
+  "itertools",
+  "math",
+  "operator",
+  "statistics",
+  "time",
+  "types",
+  "typing",
+  "weakref",
+  "loom"
+ ],
+ "forbidden_calls": [
+  "eval",
+  "exec",
+  "compile",
+  "__import__",
+  "open",
+  "input",
+  "breakpoint",
+  "globals",
+  "locals",
+  "vars",
+  "exit",
+  "quit"
+ ]
+}

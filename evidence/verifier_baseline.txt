@@ -1,0 +1,4 @@
+rubric=65.00/100 resolved=False reward=0 | correctness=True performance=False concurrency=True scope=True test_quality=False
+speedups={'fanout': 0.99, 'timers': 1.02, 'channels': 0.99, 'scopes': 0.98, 'cancel': 0.98, 'total': 1.0} solver_total=3.55111s baseline_total=3.53583s
+scaling=8.439x (baseline 8.624x)
+quality=10.0/10 conventions=5.0/5 test_quality=0.0/10 faults_caught=0/0

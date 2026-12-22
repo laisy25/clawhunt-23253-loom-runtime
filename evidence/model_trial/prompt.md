@@ -1,0 +1,16 @@
+You are doing a single-shot, independent trial of a hard performance-optimization benchmark task. Work ONLY inside your trial directory. Do NOT read or inspect any other directory in the workspace (in particular do not open `deliveries/`, `clawhunt-mcp/`, or `tmp/dev23253/`); the trial is only valid if you solve the task from the materials in your own directory.
+
+Trial root: `C:\Users\36315\Documents\deepseek-harness\default-workspace\tmp\loom-trial-23253`
+- Task statement: `C:\Users\36315\Documents\deepseek-harness\default-workspace\tmp\loom-trial-23253\TASK.md` (read it first)
+- Workspace to modify: `C:\Users\36315\Documents\deepseek-harness\default-workspace\tmp\loom-trial-23253\app`
+
+The task in brief (full details in TASK.md and `app/docs/SPEC.md`):
+- `app/loom/` is a correct but slow pure-Python deterministic cooperative concurrent task runtime (tasks = generator functions yielding requests; FIFO ready queue, virtual-clock timers, bounded/unbounded FIFO channels, structured-concurrency scopes with fail-fast cancellation, cooperative cancellation, deadlock detection, canonical event trace, stats).
+- Optimize `app/loom/` so the hidden timing workloads are much faster while keeping ALL externally observable behaviour byte-identical to the starter: return values, exception types/messages, `trace()` lines and order, `trace_digest()`, `stats()`, `now_us`, task/scope/channel ids and names. The unmodified starter is the semantic oracle.
+- Add `app/tests/test_optimized.py` (the only new file allowed) with real regression tests for the semantics you touch (the hidden grader injects 3 semantic faults into your code and checks that your test file catches at least 2 of them).
+- Protected files (do not modify): `README.md`, `docs/SPEC.md`, `pyproject.toml`, `bench/**`, `tests/test_public.py`. Only `loom/**.py` may be changed/added, plus `tests/test_optimized.py`. Standard-library imports only, from the whitelist in TASK.md/README.md; no `sys`/`os`/`open`/`eval`/`exec` etc. inside `loom/`.
+- Workflow: BEFORE editing, copy `app/loom` to `..\loom-baseline` (outside `app`) so you can differentially compare traces/results/stats on hidden-like scenarios. Run `python -m pytest -q` in `app` (24 public tests), `python bench/bench.py --seed 23253` and `--scale 3` to measure. Hidden gates require large speed-ups on all five phases (`fanout`, `timers`, `channels`, `scopes`, `cancel`) plus a scaling ratio 2,000→6,000 tasks ≤ 4.5×; thresholds are in TASK.md.
+- Do not use any non-stdlib dependency. Do not add files inside `app` other than `tests/test_optimized.py` and `loom/**.py`. Clean `__pycache__`/`.pytest_cache` before finishing.
+- Time budget: about 30 minutes. Aim to finish with a working, tested optimization; do not spend forever on micro-tuning. If something is ambiguous, follow `docs/SPEC.md` and the starter's observable behaviour.
+
+When done, reply with: (1) one-paragraph summary of the algorithm/data-structure changes; (2) the list of files you changed/added; (3) public test result line and your own test result line; (4) bench timings (starter copy vs optimized, per phase + total, at scale 1 and scale 3, and the 2000→6000 scaling ratio if you measured it); (5) any semantics you found tricky or could not verify. Be honest about anything not verified.

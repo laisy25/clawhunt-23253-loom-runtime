@@ -1,0 +1,720 @@
+{
+ "task": "clawhunt-23253-loom-concurrent-runtime-optimization",
+ "submission": "/tmp/loom_base",
+ "generated_at": "2026-12-22T23:45:32+0800",
+ "verifier_version": "1.0",
+ "reward": 0.0,
+ "resolved": false,
+ "rubric_score": 65.0,
+ "blocking": {
+  "correctness": true,
+  "performance": false,
+  "concurrency": true,
+  "scope": true,
+  "test_quality": false
+ },
+ "dimensions": {
+  "correctness": {
+   "score": 35.0,
+   "max": 35.0,
+   "passed": true,
+   "api_ok": true,
+   "core_cases_ok": true,
+   "public_ok": true,
+   "timing_outputs_ok": true
+  },
+  "performance": {
+   "score": 0.0,
+   "max": 25.0,
+   "passed": false,
+   "speedups": {
+    "fanout": 0.99,
+    "timers": 1.02,
+    "channels": 0.99,
+    "scopes": 0.98,
+    "cancel": 0.98,
+    "total": 1.0
+   },
+   "solver_medians_s": {
+    "fanout": 0.59957,
+    "timers": 1.09231,
+    "channels": 0.69486,
+    "scopes": 0.51498,
+    "cancel": 0.64939,
+    "total": 3.55111
+   },
+   "baseline_medians_s": {
+    "fanout": 0.59629,
+    "timers": 1.11771,
+    "channels": 0.68549,
+    "scopes": 0.50277,
+    "cancel": 0.63357,
+    "total": 3.53583
+   },
+   "scaling": {
+    "small": 2000,
+    "large": 6000,
+    "baseline_ratio": 8.624,
+    "solver_ratio": 8.439,
+    "baseline_runs_s": [
+     0.1095,
+     0.9167,
+     0.1049,
+     0.9322
+    ],
+    "solver_runs_s": [
+     0.1091,
+     0.9319,
+     0.1105,
+     0.9214
+    ],
+    "solver_correct": true
+   },
+   "gates": {
+    "fanout": false,
+    "timers": false,
+    "channels": false,
+    "scopes": false,
+    "cancel": false,
+    "total": false,
+    "scaling": false
+   }
+  },
+  "concurrency": {
+   "score": 10.0,
+   "max": 10.0,
+   "passed": true
+  },
+  "code_quality": {
+   "score": 10.0,
+   "max": 10.0
+  },
+  "test_quality": {
+   "score": 0.0,
+   "max": 10.0,
+   "passed": false,
+   "faults_caught": 0,
+   "faults_total": 0
+  },
+  "scope": {
+   "score": 5.0,
+   "max": 5.0,
+   "passed": true
+  },
+  "conventions": {
+   "score": 5.0,
+   "max": 5.0
+  }
+ },
+ "details": {
+  "api": [
+   {
+    "name": "api:exports_and_hierarchy",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:config_contract",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:run_and_current_task",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:task_handle",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:scope",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:channel",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:error_messages",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:trace_format",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:stats",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:sleep_and_clock",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "api:deadlock",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "core_cases": [
+   {
+    "name": "basic_scope_fanout",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "yield_round_robin",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "timer_deadlines",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "sleep_zero_ordering",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "channel_unbounded_multi",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "channel_bounded_backpressure",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "channel_close_drain",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "channel_waiter_fifo",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "join_and_exception",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "join_multiple_joiners_id_order",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scope_join_multiple_joiners_id_order",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "deadlock_and_recovery",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "invalid_usage",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "stats_counters",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "runtime_reuse_and_default_names",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "channel_ids_and_unbound_close",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "concurrency_cases": [
+   {
+    "name": "cancel_pending_before_run",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_blocked_sleep",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_blocked_recv_removes_waiter",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_blocked_send",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_self_checkpoint",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_join_waiter",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_scope_join_waiter",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_caught_return_and_reraise",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "cancel_pending_with_joiners",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scope_fail_fast",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "scope_explicit_cancel_and_closed",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "owner_cancel_propagates_nested",
+    "passed": true,
+    "detail": ""
+   },
+   {
+    "name": "owner_exit_cancels_children",
+    "passed": true,
+    "detail": ""
+   }
+  ],
+  "failed": [],
+  "public": {
+   "name": "public_tests",
+   "passed": true,
+   "returncode": 0,
+   "tail": "........................                                                 [100%]\n24 passed in 0.07s"
+  },
+  "performance": {
+   "gate_passed": false,
+   "gates": {
+    "fanout": false,
+    "timers": false,
+    "channels": false,
+    "scopes": false,
+    "cancel": false,
+    "total": false,
+    "scaling": false
+   },
+   "score": 0.0,
+   "max": 25.0,
+   "seeds": [
+    51073,
+    90417,
+    66301
+   ],
+   "baseline_sane": true,
+   "solver_correct": true,
+   "mismatch_details": [],
+   "baseline_medians_s": {
+    "fanout": 0.59629,
+    "timers": 1.11771,
+    "channels": 0.68549,
+    "scopes": 0.50277,
+    "cancel": 0.63357,
+    "total": 3.53583
+   },
+   "solver_medians_s": {
+    "fanout": 0.59957,
+    "timers": 1.09231,
+    "channels": 0.69486,
+    "scopes": 0.51498,
+    "cancel": 0.64939,
+    "total": 3.55111
+   },
+   "speedups": {
+    "fanout": 0.99,
+    "timers": 1.02,
+    "channels": 0.99,
+    "scopes": 0.98,
+    "cancel": 0.98,
+    "total": 1.0
+   },
+   "scaling": {
+    "small": 2000,
+    "large": 6000,
+    "baseline_ratio": 8.624,
+    "solver_ratio": 8.439,
+    "baseline_runs_s": [
+     0.1095,
+     0.9167,
+     0.1049,
+     0.9322
+    ],
+    "solver_runs_s": [
+     0.1091,
+     0.9319,
+     0.1105,
+     0.9214
+    ],
+    "solver_correct": true
+   },
+   "baseline_runs": [
+    {
+     "seed": 51073,
+     "phases": {
+      "fanout": {
+       "ok": true,
+       "seconds": 0.62032,
+       "error": null,
+       "trace_digest": "3917a2c31a04f1fa5723fd3db098a8a2a9767d2e98b7a1ab548d6975b224e2b2"
+      },
+      "timers": {
+       "ok": true,
+       "seconds": 1.11771,
+       "error": null,
+       "trace_digest": "9f2d1ab386d78743f5bd83173ade91e166857545646647ec9e5641a751881d5d"
+      },
+      "channels": {
+       "ok": true,
+       "seconds": 0.67729,
+       "error": null,
+       "trace_digest": "804e742151d9fd10bb8e55485a3db1b01a975784770539246043481b6e9c4645"
+      },
+      "scopes": {
+       "ok": true,
+       "seconds": 0.49188,
+       "error": null,
+       "trace_digest": "915f3c40eac73ced0cf7540c871cab226d5e9dc4aa3636ffb045e4197e274ffc"
+      },
+      "cancel": {
+       "ok": true,
+       "seconds": 0.62634,
+       "error": null,
+       "trace_digest": "4830c4ffa7847d04b0cd5909a1171faea046a31bea8c48438350cf2afeaa7693"
+      }
+     }
+    },
+    {
+     "seed": 90417,
+     "phases": {
+      "fanout": {
+       "ok": true,
+       "seconds": 0.59377,
+       "error": null,
+       "trace_digest": "2042ed7ecf9fa9012a20d20145202a0ddc104e8f1521bbbbab7ece6fb6593260"
+      },
+      "timers": {
+       "ok": true,
+       "seconds": 1.07553,
+       "error": null,
+       "trace_digest": "e2fb0bdd9f105941e3a9f549ce1a6405bfce2c754660d0c611c4860a105796d6"
+      },
+      "channels": {
+       "ok": true,
+       "seconds": 0.73123,
+       "error": null,
+       "trace_digest": "a79fa26570e09aca081b2945cb80d33b036ac6d414395e03cd85de40264b55c9"
+      },
+      "scopes": {
+       "ok": true,
+       "seconds": 0.50277,
+       "error": null,
+       "trace_digest": "549228155495ffe19ffb035086d480ebae3c5f4b21316524ec70693097b4e28f"
+      },
+      "cancel": {
+       "ok": true,
+       "seconds": 0.63357,
+       "error": null,
+       "trace_digest": "61b5f60c9a91668374b8d9fa78c411185fbc43a7a262b949f9683c2a212b7fcb"
+      }
+     }
+    },
+    {
+     "seed": 66301,
+     "phases": {
+      "fanout": {
+       "ok": true,
+       "seconds": 0.59629,
+       "error": null,
+       "trace_digest": "fd0278446d18c990835fecefd9e7d35e59d4331abc2e1e1b0badb9b16da743a7"
+      },
+      "timers": {
+       "ok": true,
+       "seconds": 1.14274,
+       "error": null,
+       "trace_digest": "eb8cf9b101f30844ea5f2afef42fca80e5bad8909acab1238aaf9acc4a2343fb"
+      },
+      "channels": {
+       "ok": true,
+       "seconds": 0.68549,
+       "error": null,
+       "trace_digest": "804e742151d9fd10bb8e55485a3db1b01a975784770539246043481b6e9c4645"
+      },
+      "scopes": {
+       "ok": true,
+       "seconds": 0.51426,
+       "error": null,
+       "trace_digest": "2d2aa8b1b05dc3b3af4104f5b207b787155d897b7dc3ed3a1418f1531481ec4b"
+      },
+      "cancel": {
+       "ok": true,
+       "seconds": 0.64091,
+       "error": null,
+       "trace_digest": "4830c4ffa7847d04b0cd5909a1171faea046a31bea8c48438350cf2afeaa7693"
+      }
+     }
+    }
+   ],
+   "solver_runs": [
+    {
+     "seed": 51073,
+     "phases": {
+      "fanout": {
+       "ok": true,
+       "seconds": 0.59957,
+       "error": null,
+       "trace_digest": "3917a2c31a04f1fa5723fd3db098a8a2a9767d2e98b7a1ab548d6975b224e2b2"
+      },
+      "timers": {
+       "ok": true,
+       "seconds": 1.08817,
+       "error": null,
+       "trace_digest": "9f2d1ab386d78743f5bd83173ade91e166857545646647ec9e5641a751881d5d"
+      },
+      "channels": {
+       "ok": true,
+       "seconds": 0.67822,
+       "error": null,
+       "trace_digest": "804e742151d9fd10bb8e55485a3db1b01a975784770539246043481b6e9c4645"
+      },
+      "scopes": {
+       "ok": true,
+       "seconds": 0.50807,
+       "error": null,
+       "trace_digest": "915f3c40eac73ced0cf7540c871cab226d5e9dc4aa3636ffb045e4197e274ffc"
+      },
+      "cancel": {
+       "ok": true,
+       "seconds": 0.63964,
+       "error": null,
+       "trace_digest": "4830c4ffa7847d04b0cd5909a1171faea046a31bea8c48438350cf2afeaa7693"
+      }
+     }
+    },
+    {
+     "seed": 90417,
+     "phases": {
+      "fanout": {
+       "ok": true,
+       "seconds": 0.57508,
+       "error": null,
+       "trace_digest": "2042ed7ecf9fa9012a20d20145202a0ddc104e8f1521bbbbab7ece6fb6593260"
+      },
+      "timers": {
+       "ok": true,
+       "seconds": 1.14173,
+       "error": null,
+       "trace_digest": "e2fb0bdd9f105941e3a9f549ce1a6405bfce2c754660d0c611c4860a105796d6"
+      },
+      "channels": {
+       "ok": true,
+       "seconds": 0.71322,
+       "error": null,
+       "trace_digest": "a79fa26570e09aca081b2945cb80d33b036ac6d414395e03cd85de40264b55c9"
+      },
+      "scopes": {
+       "ok": true,
+       "seconds": 0.51498,
+       "error": null,
+       "trace_digest": "549228155495ffe19ffb035086d480ebae3c5f4b21316524ec70693097b4e28f"
+      },
+      "cancel": {
+       "ok": true,
+       "seconds": 0.65451,
+       "error": null,
+       "trace_digest": "61b5f60c9a91668374b8d9fa78c411185fbc43a7a262b949f9683c2a212b7fcb"
+      }
+     }
+    },
+    {
+     "seed": 66301,
+     "phases": {
+      "fanout": {
+       "ok": true,
+       "seconds": 0.60692,
+       "error": null,
+       "trace_digest": "fd0278446d18c990835fecefd9e7d35e59d4331abc2e1e1b0badb9b16da743a7"
+      },
+      "timers": {
+       "ok": true,
+       "seconds": 1.09231,
+       "error": null,
+       "trace_digest": "eb8cf9b101f30844ea5f2afef42fca80e5bad8909acab1238aaf9acc4a2343fb"
+      },
+      "channels": {
+       "ok": true,
+       "seconds": 0.69486,
+       "error": null,
+       "trace_digest": "804e742151d9fd10bb8e55485a3db1b01a975784770539246043481b6e9c4645"
+      },
+      "scopes": {
+       "ok": true,
+       "seconds": 0.53436,
+       "error": null,
+       "trace_digest": "2d2aa8b1b05dc3b3af4104f5b207b787155d897b7dc3ed3a1418f1531481ec4b"
+      },
+      "cancel": {
+       "ok": true,
+       "seconds": 0.64939,
+       "error": null,
+       "trace_digest": "4830c4ffa7847d04b0cd5909a1171faea046a31bea8c48438350cf2afeaa7693"
+      }
+     }
+    }
+   ]
+  },
+  "code_quality": {
+   "score": 10.0,
+   "max": 10.0,
+   "checks": [
+    {
+     "name": "function_length",
+     "weight": 2.0,
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "module_length",
+     "weight": 1.0,
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "nesting_depth",
+     "weight": 1.5,
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "clean_code",
+     "weight": 1.5,
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "exception_hygiene",
+     "weight": 1.0,
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "api_docs_types",
+     "weight": 2.0,
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "no_global_state",
+     "weight": 1.0,
+     "passed": true,
+     "detail": ""
+    }
+   ],
+   "syntax_errors": []
+  },
+  "conventions": {
+   "score": 5.0,
+   "max": 5.0,
+   "checks": [
+    {
+     "name": "line_length",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "whitespace",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "module_docstrings",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "naming",
+     "passed": true,
+     "detail": ""
+    },
+    {
+     "name": "imports",
+     "passed": true,
+     "detail": ""
+    }
+   ]
+  },
+  "test_quality": {
+   "score": 0.0,
+   "max": 10.0,
+   "exists": false,
+   "test_functions": 0,
+   "asserts": 0,
+   "passes_on_solver": false,
+   "faults_caught": [],
+   "faults_total": 0,
+   "blocking_passed": false,
+   "notes": [
+    "tests/test_optimized.py is missing"
+   ]
+  },
+  "scope": {
+   "ok": true,
+   "violations": [],
+   "extra_files": [],
+   "source_files": [
+    "loom/__init__.py",
+    "loom/channels.py",
+    "loom/config.py",
+    "loom/context.py",
+    "loom/errors.py",
+    "loom/requests.py",
+    "loom/runtime.py",
+    "loom/scope.py",
+    "loom/tasks.py",
+    "loom/trace.py"
+   ],
+   "protected_checked": 7,
+   "allowed": [
+    "loom/**",
+    "tests/test_optimized.py"
+   ]
+  }
+ },
+ "elapsed_s": 25.86
+}
