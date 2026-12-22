@@ -71,7 +71,7 @@ def _run(command: list[str], cwd: Path, timeout: int = 900) -> tuple[int, str]:
 def _write(name: str, text: str) -> None:
     target = EVIDENCE / name
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(text.rstrip() + "\n", encoding="utf-8")
+    target.write_text(text.rstrip() + "\n", encoding="utf-8", newline="\n")
     print(f"  wrote evidence/{name}")
 
 

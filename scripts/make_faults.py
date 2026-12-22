@@ -74,7 +74,7 @@ def main() -> int:
         if count != 1:
             print(f"{name}: expected exactly one match, found {count}")
             return 1
-        runtime.write_text(text.replace(old, new, 1), encoding="utf-8")
+        runtime.write_text(text.replace(old, new, 1), encoding="utf-8", newline="\n")
         print(f"{name}: {description}")
     print("FAULTS: OK")
     return 0

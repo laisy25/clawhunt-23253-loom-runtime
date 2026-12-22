@@ -14,7 +14,7 @@ isolation: prompt instructed the solver to work only in the trial directory and 
 67d503c700deff414532e85c38d5ce7abb02b25793469197d6ca9d9a24acd98c  verifier_result.json
 013017f2ebb58e167193799c437886d094f6130f001f5b7f65ceae33f48d5d5a  verifier_summary.txt
 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  reward.txt
-19e95a296c252db7216f8b04efd0443ce559eda1fb39c38ba057d5fa79b9de9d  submission/trial.diff
+54f6ccbd6fd2fd17e322a8ebf5ea105c5b6417a713123b30457c5ccd5d3e913e  submission/trial.diff
 c56521d176dd9a53f8d4d7307e928d71c5103de6ecbefdec0c274b09926b8195  submission/tests/test_optimized.py
 3a6ba24cc689128dd663bb517d5743e5cba5b634eead9ce8051215a6b92b4286  submission/loom/channels.py
 35a8b7072efa4620448b9f3f5858ec7bd578cb333894e903187a34b80e3d85df  submission/loom/runtime.py
@@ -37,3 +37,4 @@ result: rubric_score=100.00, resolved=true, reward=1, elapsed_s=17.44
 - The trial ran on the same machine while the author was building the hidden verifier; the solver was not given access to it and the directory isolation was by instruction, not cryptographic.
 - The starter README was updated after the trial started (contextvars added to the import whitelist); the updated README was synced into the trial workspace before scoring. No loom source, spec or test was changed after the trial.
 - The trial's own tests/test_optimized.py is ~2500 lines / 51 tests / 301 asserts; code-quality module/function limits apply only to loom/**.
+- File hashes were recomputed after LF normalization of the repository.

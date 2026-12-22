@@ -54,7 +54,7 @@ def main() -> int:
             continue
         evidence_lines.append(f"{sha256_file(path)}  {rel}")
     (EVIDENCE / "MANIFEST.sha256").write_text(
-        "\n".join(evidence_lines) + "\n", encoding="utf-8"
+        "\n".join(evidence_lines) + "\n", encoding="utf-8", newline="\n"
     )
     print(f"evidence/MANIFEST.sha256: {len(evidence_lines)} files")
 
@@ -64,7 +64,9 @@ def main() -> int:
         if rel in EXCLUDE_TOP or rel in EXCLUDE_REL:
             continue
         sums_lines.append(f"{sha256_file(path)}  {rel}")
-    (ROOT / "SHA256SUMS").write_text("\n".join(sums_lines) + "\n", encoding="utf-8")
+    (ROOT / "SHA256SUMS").write_text(
+        "\n".join(sums_lines) + "\n", encoding="utf-8", newline="\n"
+    )
     print(f"SHA256SUMS: {len(sums_lines)} files")
     return 0
 

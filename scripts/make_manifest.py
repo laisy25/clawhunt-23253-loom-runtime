@@ -55,7 +55,9 @@ def main() -> int:
         "forbidden_calls": list(hidden_spec.FORBIDDEN_CALLS),
     }
     (VERIFIER / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        json.dumps(manifest, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     print(f"manifest: {len(protected)} protected files -> harbor/tests/verifier/manifest.json")
 

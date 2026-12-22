@@ -1,4 +1,4 @@
-﻿$ python identify.py --check --deliveries ..
+$ python identify.py --check --deliveries ..
 sibling deliveries compared: 56
 sibling files hashed: 7056
 identical-content matches: 15 (substantive: 0)
